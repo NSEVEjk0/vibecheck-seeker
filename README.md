@@ -97,10 +97,18 @@ the result view.
 _Add the final app screenshots here (checker, severe Vamp Pressure result, wallet connect,
 QR scanner)._
 
+## Design
+
+The app is mobile-first and dark from the ground up: a custom VibeCheck palette, Space Grotesk
+for display, Inter for body copy, and IBM Plex Mono for data labels. Results are built around a
+circular Vamp Pressure gauge, a clone-flood timeline, a decoded decay chart, and a stat grid that
+keeps the numbers legible on a phone. Recent checks, haptic feedback, and a wallet panel that
+shows connection state without hiding the read-only nature of the checker.
+
 ## Stack
 
 Expo SDK 58 · React Native 0.88 · expo-router · Solana Kit · Wallet UI · Seeker Connect ·
-expo-camera.
+expo-camera · react-native-svg · Space Grotesk / Inter / IBM Plex Mono.
 
 ## Data and limits
 

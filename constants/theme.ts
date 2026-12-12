@@ -1,3 +1,13 @@
+export const fonts = {
+  body: 'Inter_400Regular',
+  bodyMedium: 'Inter_500Medium',
+  bodySemi: 'Inter_600SemiBold',
+  display: 'SpaceGrotesk_700Bold',
+  heading: 'SpaceGrotesk_600SemiBold',
+  label: 'IBMPlexMono_400Regular',
+  labelMedium: 'IBMPlexMono_500Medium',
+}
+
 export const colors = {
   amber: '#ffc857',
   bg: '#080b07',

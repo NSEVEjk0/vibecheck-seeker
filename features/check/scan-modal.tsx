@@ -39,9 +39,7 @@ export function ScanModal({
         ) : (
           <View style={styles.center}>
             <Text style={styles.title}>Scan a mint QR</Text>
-            <Text style={styles.text}>
-              Camera access is needed to scan a Solana mint from a QR code.
-            </Text>
+            <Text style={styles.text}>Camera access is needed to scan a Solana mint from a QR code.</Text>
             <Pressable style={styles.primary} onPress={() => void requestPermission()}>
               <Text style={styles.primaryText}>Allow camera</Text>
             </Pressable>

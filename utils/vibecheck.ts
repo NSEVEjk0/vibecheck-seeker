@@ -1,7 +1,6 @@
 import { colors } from '@/constants/theme'
 
-export const API_BASE =
-  (process.env.EXPO_PUBLIC_API_URL || 'https://vibecheck-app-seven.vercel.app').replace(/\/$/, '')
+export const API_BASE = (process.env.EXPO_PUBLIC_API_URL || 'https://vibecheck-app-seven.vercel.app').replace(/\/$/, '')
 
 const MINT_RE = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/
 
@@ -23,12 +22,32 @@ export interface Verdict {
   confidenceReason?: string
 }
 
+export interface SeriesPoint {
+  ts: number
+  v: number
+}
+
+export interface Candidate {
+  mint?: string
+  symbol?: string
+  name?: string
+  createdAt?: string
+  isTarget?: boolean
+  relation?: string
+  liquidity?: number
+  volume24h?: number
+}
+
 export interface Decay {
   known?: boolean
   samples?: number
   medianDrawdownPct?: number | null
   window?: string
   hundredUsd?: { copiesMedianAtPeak?: number | null }
+  series?: {
+    og?: SeriesPoint[] | null
+    copies?: { mint?: string; symbol?: string; series?: SeriesPoint[] }[]
+  }
 }
 
 export interface Vamp {
@@ -73,6 +92,9 @@ export interface AnalyzeResult {
   vamp?: Vamp
   controls?: Controls
   operator?: Operator
+  target?: Candidate
+  candidates?: Candidate[]
+  og?: Candidate
   asOf?: string
   dataSource?: string
   disclaimer?: string
