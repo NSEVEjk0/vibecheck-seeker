@@ -72,9 +72,12 @@ the track). Use a production keystore before a store release. On a low-memory ma
 
 ## Download
 
-The installable APK is attached to the GitHub release:
+**Download page:** https://vibecheck-seeker-site.vercel.app
+
+The installable APK and the 1:21 demo are attached to the GitHub release:
 
 **[vibecheck-seeker.apk](https://github.com/NSEVEjk0/vibecheck-seeker/releases/download/v1.0.0/vibecheck-seeker.apk)**
+· **[vibecheck-seeker-demo.mp4](https://github.com/NSEVEjk0/vibecheck-seeker/releases/download/v1.0.0/vibecheck-seeker-demo.mp4)**
 
 Sideload it on a Seeker or Android device:
 
