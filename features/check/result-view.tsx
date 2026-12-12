@@ -124,7 +124,11 @@ function ControlsCard({ controls }: { controls: NonNullable<AnalyzeResult['contr
       </View>
       <View style={styles.controlRow}>
         <Text style={styles.controlLabel}>Developer holding</Text>
-        <Text style={styles.controlValue}>{formatPercent(controls.developerHoldingPct, 2)}</Text>
+        <Text style={styles.controlValue}>
+          {controls.developerHoldingPct === null || controls.developerHoldingPct === undefined
+            ? '—'
+            : `${Number(controls.developerHoldingPct).toFixed(2)}%`}
+        </Text>
       </View>
       <View style={styles.controlRow}>
         <Text style={styles.controlLabel}>Honeypot</Text>

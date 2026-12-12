@@ -6,7 +6,7 @@ import { colors } from '@/constants/theme'
 import { shortAddress } from '@/utils/vibecheck'
 
 export function WalletBar() {
-  const { account, chain, connect, disconnect, identity, signIn } = useSeekerWallet()
+  const { account, chain, connect, disconnect, identity, signIn, signMessages } = useSeekerWallet()
 
   return (
     <View style={styles.card}>
@@ -26,6 +26,19 @@ export function WalletBar() {
                 description: `Signed in as ${shortAddress(result.address)}`,
                 status: 'success',
                 title: 'Verified',
+              } as const
+            }}
+          />
+          <AppActionButton
+            title="Sign message"
+            onPress={async () => {
+              const signature = await signMessages(
+                new TextEncoder().encode('VibeCheck: verify wallet'),
+              )
+              return {
+                description: `Signed a message with VibeCheck (${signature.length} bytes)`,
+                status: 'success',
+                title: 'Signed',
               } as const
             }}
           />

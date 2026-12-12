@@ -58,10 +58,13 @@ Requires Android Studio / the Android SDK and a Seeker or Android device (or emu
 ```sh
 npm run android:build
 cd android
-./gradlew assembleRelease
+./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a
 ```
 
 The APK is written to `android/app/build/outputs/apk/release/app-release.apk`.
+The release build uses the debug keystore, which is installable by sideloading (as required by
+the track). Use a production keystore before a store release. On a low-memory machine, add
+`--max-workers=4`.
 
 ## Download
 
