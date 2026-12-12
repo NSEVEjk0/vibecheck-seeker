@@ -68,7 +68,18 @@ the track). Use a production keystore before a store release. On a low-memory ma
 
 ## Download
 
-The installable APK is attached to the GitHub release: **[latest release](../../releases/latest)**.
+The installable arm64 APK is attached to the GitHub release:
+
+**[vibecheck-seeker-arm64.apk](https://github.com/NSEVEjk0/vibecheck-seeker/releases/download/v1.0.0/vibecheck-seeker-arm64.apk)**
+
+Sideload it on a Seeker or Android device:
+
+```sh
+adb install vibecheck-seeker-arm64.apk
+```
+
+The APK is built for `arm64-v8a` (Seeker). A Seeker device is arm64, so this is the installable
+artifact for the track.
 
 ## Test
 
