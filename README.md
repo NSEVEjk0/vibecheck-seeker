@@ -43,6 +43,9 @@ falls back to DexScreener for pool data, and degrades honestly instead of guessi
 - **Camera QR scanning** of mint addresses is a phone-only entry point.
 - The wallet is used only for ownership verification. Checking a token is read-only and
   requests no signature.
+- The demo was exercised with the Solana Mobile **fake wallet**: the app hands off, the wallet
+  shows the `VibeCheck` authorization for the deployed identity URI, and the session is returned
+  to the app. Publish the identity domain's association before a production dApp Store listing.
 
 ## Run locally
 
@@ -94,8 +97,13 @@ the result view.
 
 ## Screenshots
 
-_Add the final app screenshots here (checker, severe Vamp Pressure result, wallet connect,
-QR scanner)._
+| Checker | Verdict |
+| --- | --- |
+| ![Checker](docs/screenshots/home.png) | ![Verdict](docs/screenshots/verdict.png) |
+
+| Vamp Pressure | Controls and wallet |
+| --- | --- |
+| ![Vamp Pressure](docs/screenshots/vamp-pressure.png) | ![Controls and wallet](docs/screenshots/controls-wallet.png) |
 
 ## Design
 
