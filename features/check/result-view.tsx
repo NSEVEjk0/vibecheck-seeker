@@ -7,6 +7,7 @@ import {
   SeriesPoint,
   bandColor,
   bandLabel,
+  copySummary,
   formatAuthority,
   formatMinutes,
   formatPercent,
@@ -16,10 +17,10 @@ import {
 } from '@/utils/vibecheck'
 
 const COMPONENTS: [string, string, number][] = [
-  ['Clone count', 'count', 25],
-  ['Clone velocity', 'velocity', 20],
-  ['Market capture', 'capture', 25],
-  ['Clone decay', 'decay', 30],
+  ['Copy count', 'count', 25],
+  ['Copy speed', 'velocity', 20],
+  ['Market share', 'capture', 25],
+  ['Price decline', 'decay', 30],
 ]
 
 function Label({ children }: { children: string }) {
@@ -105,7 +106,7 @@ function FloodTimeline({ og, candidates }: { og?: Candidate; candidates?: Candid
         )
       })}
       <Text style={styles.floodLeft}>OG</Text>
-      <Text style={styles.floodRight}>+{rows.length - 1} clones</Text>
+      <Text style={styles.floodRight}>+{rows.length - 1} copies</Text>
     </View>
   )
 }
@@ -152,7 +153,9 @@ function DecayChart({ series }: { series: NonNullable<NonNullable<AnalyzeResult[
         ))}
         {og.length > 1 ? <Path d={path(og)} fill="none" stroke={colors.lime} strokeWidth={2.4} /> : null}
       </Svg>
-      <Text style={styles.chartCaption}>Indexed to 100 at each pool's first indexed candle · lime = original</Text>
+      <Text style={styles.chartCaption}>
+        Each line starts at 100 at the first price we can see; lime is the original.
+      </Text>
     </View>
   )
 }
@@ -161,9 +164,9 @@ function VampCard({ vamp }: { vamp: NonNullable<AnalyzeResult['vamp']> }) {
   if (vamp.scanAvailable === false) {
     return (
       <View style={styles.card}>
-        <Label>VAMP PRESSURE</Label>
+        <Label>COPY PRESSURE</Label>
         <Text style={styles.body}>
-          The clone scan was rate-limited. Add a CoinGecko API key to the VibeCheck backend for reliable scans.
+          The copy scan was rate-limited. Add a CoinGecko API key to the VibeCheck backend for reliable scans.
         </Text>
       </View>
     )
@@ -174,7 +177,7 @@ function VampCard({ vamp }: { vamp: NonNullable<AnalyzeResult['vamp']> }) {
   return (
     <View style={styles.card}>
       <View style={styles.rowBetween}>
-        <Label>VAMP PRESSURE</Label>
+        <Label>COPY PRESSURE</Label>
         <Text style={[styles.band, { color }]}>{bandLabel(vamp.band)}</Text>
       </View>
       <View style={styles.vampTop}>
@@ -186,23 +189,23 @@ function VampCard({ vamp }: { vamp: NonNullable<AnalyzeResult['vamp']> }) {
           <ScoreGauge color={color} score={score} />
         )}
         <View style={styles.vampCopy}>
-          <Text style={styles.vampSummary}>{vamp.summary || 'No summary available.'}</Text>
+          <Text style={styles.vampSummary}>{copySummary(vamp)}</Text>
           <View style={styles.vampMetaRow}>
             <Text style={styles.vampMeta}>
-              {vamp.copies ?? 0} clones · {formatPercent(vamp.copyVolumeShare)} of observed volume
+              {vamp.copies ?? 0} copies · {formatPercent(vamp.copyVolumeShare)} of the volume we saw
             </Text>
           </View>
         </View>
       </View>
       <View style={styles.statGrid}>
-        <Stat label="Cloned in" value={formatMinutes(vamp.timeToFirstCloneMinutes)} />
+        <Stat label="First copy" value={formatMinutes(vamp.timeToFirstCloneMinutes)} />
         <Stat
-          label="Clones in 24h"
+          label="Copies in 24h"
           value={vamp.clonesIn24h === null || vamp.clonesIn24h === undefined ? '—' : String(vamp.clonesIn24h)}
         />
         <Stat label="Copies' volume" value={formatPercent(vamp.copyVolumeShare)} />
-        <Stat label="Median clone" value={formatSignedPercent(decay.medianDrawdownPct)} />
-        <Stat label="$100 at peak" value={formatUsd(decay.hundredUsd?.copiesMedianAtPeak)} />
+        <Stat label="Typical copy" value={formatSignedPercent(decay.medianDrawdownPct)} />
+        <Stat label="$100 at high" value={formatUsd(decay.hundredUsd?.copiesMedianAtPeak)} />
       </View>
       {vamp.components ? (
         <View style={styles.breakdown}>
@@ -232,12 +235,12 @@ function FloodCard({ og, candidates }: { og?: Candidate; candidates?: Candidate[
   return (
     <View style={styles.card}>
       <View style={styles.rowBetween}>
-        <Label>THE FLOOD</Label>
+        <Label>COPY TIMELINE</Label>
         <Text style={styles.cardMeta}>{count + (og ? 1 : 0)} pools</Text>
       </View>
       <FloodTimeline candidates={candidates} og={og} />
       <Text style={styles.bodySmall}>
-        Each dot is a same-ticker pool. The lime dot is the earliest credible pool; red dots are later clones.
+        Each dot is a same-ticker pool. The lime dot is the earliest credible pool; red dots are later copies.
       </Text>
     </View>
   )
@@ -251,9 +254,9 @@ function DecayCard({ decay }: { decay: NonNullable<AnalyzeResult['vamp']>['decay
   return (
     <View style={styles.card}>
       <View style={styles.rowBetween}>
-        <Label>CLONE DECAY</Label>
+        <Label>COPY PRICE HISTORY</Label>
         <Text style={styles.cardMeta}>
-          {decay.samples ?? 0} sampled cop{(decay.samples ?? 0) === 1 ? 'y' : 'ies'}
+          {decay.samples ?? 0} cop{(decay.samples ?? 0) === 1 ? 'y' : 'ies'} checked
         </Text>
       </View>
       <DecayChart series={decay.series} />
@@ -324,6 +327,11 @@ export function ResultView({ result }: { result: AnalyzeResult }) {
   const verdict = result.verdict || {}
   const tone = toneColor(verdict.tone)
   const og = result.og
+  const verdictLabel = verdict.label === 'Late copycat signal' ? 'Late copy' : verdict.label || 'Unverified'
+  const verdictReason = (verdict.reason || '—').replace(
+    'The ticker may be the same; the market is not.',
+    'The ticker may be the same, but the market is different.',
+  )
   return (
     <View style={styles.stack}>
       <View style={[styles.card, styles.verdictCard, { borderColor: tone }]}>
@@ -342,10 +350,10 @@ export function ResultView({ result }: { result: AnalyzeResult }) {
             </Text>
           </View>
           <View style={[styles.verdictPill, { borderColor: tone }]}>
-            <Text style={[styles.verdictText, { color: tone }]}>{verdict.label || 'Unverified'}</Text>
+            <Text style={[styles.verdictText, { color: tone }]}>{verdictLabel}</Text>
           </View>
         </View>
-        <Text style={styles.reason}>{verdict.reason || '—'}</Text>
+        <Text style={styles.reason}>{verdictReason}</Text>
         <View style={styles.confidenceRow}>
           <Text style={styles.confidenceDot}>●</Text>
           <Text style={styles.confidence}>Confidence {String(verdict.confidence || 'low').toUpperCase()}</Text>

@@ -1,9 +1,10 @@
 # VibeCheck — Seeker edition
 
-**Know what the copycat costs.**
+**See how much the copies have taken.**
 
 VibeCheck is a native Android app for Solana traders. Paste a mint or scan a QR code, and it
-finds the original pool, scores the clone flood, and shows what buyers of the copy actually lost.
+finds the original pool, shows what share of volume and liquidity the copies hold, and how far
+the typical copy has fallen from its highest price.
 
 Built for the **Seeker Mobile Apps** track of the CoinGecko × Superteam Long Tail hackathon.
 
@@ -11,9 +12,9 @@ Built for the **Seeker Mobile Apps** track of the CoinGecko × Superteam Long Ta
 
 - **Paste or scan** a Solana mint — camera QR scanning is part of the core flow.
 - **Original vs copy verdict** from GeckoTerminal pool history.
-- **Vamp Pressure (0–100)** — clone count, launch velocity, the copies' share of volume, and
-  the median copy's drawdown.
-- **$100-at-peak simulator** and median clone decay.
+- **Copy Pressure (0–100)** — copy count, how fast copies appeared, the copies' share of
+  volume, and how far the typical copy has fallen from its highest price.
+- **$100-at-high example** and the typical copy's price change.
 - **Contract controls** — mint/freeze authority, honeypot flag, top-10 distribution,
   developer holding.
 - **Developer link** — detects when the original and its copies share a developer address.
@@ -71,18 +72,18 @@ the track). Use a production keystore before a store release. On a low-memory ma
 
 ## Download
 
-The installable arm64 APK is attached to the GitHub release:
+The installable APK is attached to the GitHub release:
 
-**[vibecheck-seeker-arm64.apk](https://github.com/NSEVEjk0/vibecheck-seeker/releases/download/v1.0.0/vibecheck-seeker-arm64.apk)**
+**[vibecheck-seeker.apk](https://github.com/NSEVEjk0/vibecheck-seeker/releases/download/v1.0.0/vibecheck-seeker.apk)**
 
 Sideload it on a Seeker or Android device:
 
 ```sh
-adb install vibecheck-seeker-arm64.apk
+adb install vibecheck-seeker.apk
 ```
 
-The APK is built for `arm64-v8a` (Seeker). A Seeker device is arm64, so this is the installable
-artifact for the track.
+The APK includes `arm64-v8a` (Seeker) and `x86_64` (emulator), so the same artifact runs on the
+device and in the test environment.
 
 ## Test
 
@@ -97,20 +98,20 @@ the result view.
 
 ## Screenshots
 
-| Checker | Verdict |
-| --- | --- |
+| Checker                               | Verdict                                  |
+| ------------------------------------- | ---------------------------------------- |
 | ![Checker](docs/screenshots/home.png) | ![Verdict](docs/screenshots/verdict.png) |
 
-| Vamp Pressure | Controls and wallet |
-| --- | --- |
-| ![Vamp Pressure](docs/screenshots/vamp-pressure.png) | ![Controls and wallet](docs/screenshots/controls-wallet.png) |
+| Copy Pressure                                        | Controls and wallet                                          |
+| ---------------------------------------------------- | ------------------------------------------------------------ |
+| ![Copy Pressure](docs/screenshots/copy-pressure.png) | ![Controls and wallet](docs/screenshots/controls-wallet.png) |
 
 ## Design
 
 The app is mobile-first and dark from the ground up: a custom VibeCheck palette, Space Grotesk
 for display, Inter for body copy, and IBM Plex Mono for data labels. Results are built around a
-circular Vamp Pressure gauge, a clone-flood timeline, a decoded decay chart, and a stat grid that
-keeps the numbers legible on a phone. Recent checks, haptic feedback, and a wallet panel that
+circular Copy Pressure gauge, a copy timeline, a copy price chart, and a stat grid that keeps
+the numbers legible on a phone. Recent checks, haptic feedback, and a wallet panel that
 shows connection state without hiding the read-only nature of the checker.
 
 ## Stack
@@ -120,7 +121,7 @@ expo-camera · react-native-svg · Space Grotesk / Inter / IBM Plex Mono.
 
 ## Data and limits
 
-Signals, not accusations. Copycat labels are derived from public pool age, liquidity, volume,
-and flow; they are not a security audit or financial advice. Operator/developer metadata is
+Signals, not accusations. Original/copy labels are derived from public pool age, liquidity,
+volume, and flow; they are not a security audit or financial advice. Operator/developer metadata is
 self-declared and can be missing or shared by a launchpad. Contract-control fields are
 indexer-reported.

@@ -3,6 +3,7 @@ import {
   bandColor,
   bandLabel,
   buildAnalyzeUrl,
+  copySummary,
   extractMintFromQr,
   formatAuthority,
   formatMinutes,
@@ -92,5 +93,25 @@ describe('band and tone colors', () => {
   it('validates mint length and alphabet', () => {
     expect(isMint(MINT)).toBe(true)
     expect(isMint('0OIl')).toBe(false)
+  })
+})
+
+describe('copySummary', () => {
+  it('writes a plain-language summary from the measured values', () => {
+    expect(
+      copySummary({
+        copies: 17,
+        timeToFirstCloneMinutes: 3,
+        copyVolumeShare: 0.95,
+        decay: { medianDrawdownPct: -66 },
+      }),
+    ).toBe(
+      '17 same-symbol copies found; first copy 3 min after launch; copies hold 95% of the 24h volume we saw; the typical copy is 66% below its highest price.',
+    )
+  })
+
+  it('handles no copies and a rate-limited scan', () => {
+    expect(copySummary({ copies: 0 })).toBe('No same-symbol copies were found in the pools we could see.')
+    expect(copySummary({ scanAvailable: false })).toBe('The copy scan was rate-limited.')
   })
 })

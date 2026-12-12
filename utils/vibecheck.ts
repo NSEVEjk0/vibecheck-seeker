@@ -191,6 +191,31 @@ export function formatAuthority(value?: string): string {
   return 'Unknown'
 }
 
+export function copySummary(vamp: Vamp): string {
+  if (vamp.scanAvailable === false) return 'The copy scan was rate-limited.'
+  const copies = vamp.copies ?? 0
+  if (!copies) return 'No same-symbol copies were found in the pools we could see.'
+  const parts = [`${copies} same-symbol cop${copies === 1 ? 'y' : 'ies'} found`]
+  const minutes = vamp.timeToFirstCloneMinutes
+  if (minutes !== null && minutes !== undefined) {
+    parts.push(
+      minutes < 60
+        ? `first copy ${Math.round(minutes)} min after launch`
+        : minutes < 1440
+          ? `first copy ${(minutes / 60).toFixed(1)}h after launch`
+          : `first copy ${(minutes / 1440).toFixed(1)}d after launch`,
+    )
+  }
+  if (vamp.copyVolumeShare !== null && vamp.copyVolumeShare !== undefined) {
+    parts.push(`copies hold ${Math.round(vamp.copyVolumeShare * 100)}% of the 24h volume we saw`)
+  }
+  const drawdown = vamp.decay?.medianDrawdownPct
+  if (drawdown !== null && drawdown !== undefined) {
+    parts.push(`the typical copy is ${Math.abs(Math.round(drawdown))}% below its highest price`)
+  }
+  return `${parts.join('; ')}.`
+}
+
 export function shortAddress(value?: string): string {
   if (!value) return '—'
   return value.length > 10 ? `${value.slice(0, 4)}…${value.slice(-4)}` : value

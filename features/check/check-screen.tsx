@@ -126,15 +126,15 @@ export function CheckScreen() {
         <View style={styles.hero}>
           <View style={styles.eyebrowRow}>
             <View style={styles.eyebrowDot} />
-            <Text style={styles.eyebrow}>SOLANA COPYCAT ECONOMICS</Text>
+            <Text style={styles.eyebrow}>SOLANA ORIGINAL VS COPY</Text>
           </View>
           <Text style={styles.h1}>
-            Know what the{'\n'}
-            <Text style={styles.h1Accent}>copycat costs.</Text>
+            See how much the{'\n'}
+            <Text style={styles.h1Accent}>copies have taken.</Text>
           </Text>
           <Text style={styles.lede}>
-            Paste a mint or scan a QR. VibeCheck finds the original pool, scores the clone flood, and shows what the
-            copies cost.
+            Paste a mint or scan a QR. VibeCheck finds the original pool, shows what share of volume and liquidity the
+            copies hold, and how far the typical copy has fallen from its highest price.
           </Text>
         </View>
 
