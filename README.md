@@ -8,6 +8,13 @@ the typical copy has fallen from its highest price.
 
 Built for the **Seeker Mobile Apps** track of the CoinGecko × Superteam Long Tail hackathon.
 
+## Built during the Long Tail window
+
+This is new work built Dec 1–15, 2026: the native Expo app, camera QR scanning, the Seeker
+Connect wallet flow, the result views, and the mobile backend endpoint. The VibeCheck backend was
+extended in the same window to serve the mobile client; its public repo is
+[github.com/NSEVEjk0/vibecheck](https://github.com/NSEVEjk0/vibecheck).
+
 ## Features
 
 - **Paste or scan** a Solana mint — camera QR scanning is part of the core flow.
@@ -31,9 +38,12 @@ The APK never holds a CoinGecko key. It calls the VibeCheck backend (`/api/analy
   `new_pools` stream.
 - **CoinGecko** for category momentum and the canonical coin id.
 
-CoinGecko data is the core of the verdict, not a badge. The app shows the attribution
-“Data by CoinGecko API” in the footer. Public endpoints are rate-limited; the backend caches,
-falls back to DexScreener for pool data, and degrades honestly instead of guessing.
+CoinGecko data is the core of the verdict, not a badge. The app shows **Data powered by
+CoinGecko** with the CoinGecko logo linking to [coingecko.com](https://www.coingecko.com), and
+**On-chain data powered by GeckoTerminal** with the GeckoTerminal logo linking to
+[geckoterminal.com](https://www.geckoterminal.com). The backend uses CoinGecko's Pro API and
+Onchain endpoints; the key stays server-side. The backend caches, falls back to DexScreener for
+pool data, and degrades honestly instead of guessing.
 
 ## How Solana Mobile is used
 
@@ -45,8 +55,10 @@ falls back to DexScreener for pool data, and degrades honestly instead of guessi
 - The wallet is used only for ownership verification. Checking a token is read-only and
   requests no signature.
 - The demo was exercised with the Solana Mobile **fake wallet**: the app hands off, the wallet
-  shows the `VibeCheck` authorization for the deployed identity URI, and the session is returned
-  to the app. Publish the identity domain's association before a production dApp Store listing.
+  shows the `VibeCheck` authorization, and the signed result returns to the app. The identity
+  domain publishes `/.well-known/assetlinks.json` for the installed package. A debug-signed build
+  may still show the fake wallet's verification warning; authorization and signing complete
+  normally. Use a production keystore and re-publish the association before a dApp Store listing.
 
 ## Run locally
 
@@ -62,7 +74,7 @@ Requires Android Studio / the Android SDK and a Seeker or Android device (or emu
 ```sh
 npm run android:build
 cd android
-./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a
+./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a,x86_64
 ```
 
 The APK is written to `android/app/build/outputs/apk/release/app-release.apk`.
@@ -74,10 +86,11 @@ the track). Use a production keystore before a store release. On a low-memory ma
 
 **Download page:** https://vibecheck-seeker-site.vercel.app
 
-The installable APK and the 1:21 demo are attached to the GitHub release:
+The installable APK and the 1:48 demo (including the fake-wallet sign handoff) are attached to
+the GitHub release:
 
-**[vibecheck-seeker.apk](https://github.com/NSEVEjk0/vibecheck-seeker/releases/download/v1.0.0/vibecheck-seeker.apk)**
-· **[vibecheck-seeker-demo.mp4](https://github.com/NSEVEjk0/vibecheck-seeker/releases/download/v1.0.0/vibecheck-seeker-demo.mp4)**
+**[vibecheck-seeker.apk](https://github.com/NSEVEjk0/vibecheck-seeker/releases/download/v1.0.1/vibecheck-seeker.apk)**
+· **[vibecheck-seeker-demo.mp4](https://github.com/NSEVEjk0/vibecheck-seeker/releases/download/v1.0.1/vibecheck-seeker-demo.mp4)**
 
 Sideload it on a Seeker or Android device:
 

@@ -1,7 +1,18 @@
 import AsyncStorage from '@react-native-async-storage/async-storage'
 import * as Haptics from 'expo-haptics'
 import { useCallback, useEffect, useState } from 'react'
-import { ActivityIndicator, Keyboard, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native'
+import {
+  ActivityIndicator,
+  Image,
+  Keyboard,
+  Linking,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+} from 'react-native'
 import Animated, { FadeInDown } from 'react-native-reanimated'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { colors, fonts } from '@/constants/theme'
@@ -248,10 +259,31 @@ export function CheckScreen() {
         <WalletBar />
 
         <View style={styles.footer}>
-          <Text style={styles.footerText}>
-            Data by CoinGecko API. Pool data served through GeckoTerminal. Signals, not accusations; not a security
-            audit or financial advice.
-          </Text>
+          <View style={styles.attribution}>
+            <Pressable
+              accessibilityLabel="Data powered by CoinGecko"
+              accessibilityRole="link"
+              onPress={() => void Linking.openURL('https://www.coingecko.com')}
+              style={styles.attributionLink}
+            >
+              <Image resizeMode="contain" source={require('../../assets/coingecko-logo.png')} style={styles.cgLogo} />
+              <Text style={styles.attributionText}>Data powered by CoinGecko</Text>
+            </Pressable>
+            <Pressable
+              accessibilityLabel="On-chain data powered by GeckoTerminal"
+              accessibilityRole="link"
+              onPress={() => void Linking.openURL('https://www.geckoterminal.com')}
+              style={styles.attributionLink}
+            >
+              <Image
+                resizeMode="contain"
+                source={require('../../assets/geckoterminal-logo.png')}
+                style={styles.gtLogo}
+              />
+              <Text style={styles.attributionText}>On-chain data powered by GeckoTerminal</Text>
+            </Pressable>
+          </View>
+          <Text style={styles.footerText}>Signals, not accusations; not a security audit or financial advice.</Text>
           <Text style={styles.footerMono}>VIBECHECK · SEEKER</Text>
         </View>
       </ScrollView>
@@ -337,6 +369,28 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     flexDirection: 'row',
     gap: 8,
+  },
+  attribution: {
+    gap: 6,
+  },
+  attributionLink: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 6,
+  },
+  attributionText: {
+    color: colors.muted,
+    fontFamily: fonts.body,
+    fontSize: 10,
+  },
+  cgLogo: {
+    height: 16,
+    width: 73,
+  },
+  gtLogo: {
+    height: 15,
+    width: 15,
   },
   footer: {
     gap: 8,
